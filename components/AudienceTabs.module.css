@@ -1,0 +1,294 @@
+/* fluidattacks.com — Speed / Dev vs Security (Framer tab strip + IRB95 / Hm3X) */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  padding: 0 var(--section-padding-x) 80px;
+  box-sizing: border-box;
+}
+
+.titleRow {
+  width: 100%;
+  max-width: var(--layout-max-chrome);
+  margin: 0 auto 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading-1);
+  line-height: var(--line-height-heading-1);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--color-gray-800);
+  text-wrap: balance;
+}
+
+.panel {
+  width: 100%;
+  max-width: var(--layout-max-chrome);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 40px;
+  min-height: 56px;
+}
+
+.tab {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+}
+
+.tabActiveLeft {
+  z-index: 2;
+  border-radius: 32px 0 0 32px;
+  background: linear-gradient(
+    75deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-800) 100%
+  );
+  color: var(--color-white);
+}
+
+.tabActiveRight {
+  z-index: 2;
+  border-radius: 0 32px 32px 0;
+  background: linear-gradient(
+    291deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-800) 100%
+  );
+  color: var(--color-white);
+}
+
+.tabInactiveLeft {
+  z-index: 1;
+  border-radius: 32px 0 0 32px;
+  background: linear-gradient(
+    75deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-800) 100%
+  );
+  color: var(--color-brand-600);
+}
+
+.tabInactiveRight {
+  z-index: 1;
+  border-radius: 0 32px 32px 0;
+  background: linear-gradient(
+    291deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-800) 100%
+  );
+  color: var(--color-brand-600);
+}
+
+.tabInset {
+  position: absolute;
+  z-index: 0;
+  background: var(--color-white);
+}
+
+.tabInactiveLeft .tabInset {
+  inset: 2px 2px 2px 2px;
+  border-radius: 30px 0 0 30px;
+}
+
+.tabInactiveRight .tabInset {
+  inset: 2px 2px 2px 2px;
+  border-radius: 0 30px 30px 0;
+}
+
+.tabLabel {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.body {
+  width: 100%;
+}
+
+.tabPanel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  width: 100%;
+  outline: none;
+}
+
+.tabPanel:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+.copy {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.lead {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #475467;
+}
+
+.linkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.bulletLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--color-gray-800);
+  text-decoration: none;
+  transition: color 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.bulletLink:hover {
+  color: var(--color-accent);
+}
+
+.bulletArrow {
+  font-size: 14px;
+  color: var(--color-brand-600);
+  transition: transform 0.2s ease;
+}
+
+.bulletLink:hover .bulletArrow {
+  transform: translateX(3px);
+}
+
+.plansCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: 8px;
+  background: linear-gradient(
+    74deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-800) 120%
+  );
+  transition: filter 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.plansCta:hover {
+  color: var(--color-white);
+  filter: brightness(1.05);
+}
+
+.figure {
+  flex: none;
+  width: 315px;
+  max-width: 42%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgb(16 24 40 / 12%);
+}
+
+.figureImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 0 var(--section-padding-x-sm) 64px;
+  }
+
+  .heading {
+    font-size: 2rem;
+    line-height: 2.25rem;
+    margin-bottom: 8px;
+  }
+
+  .tabPanel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .copy {
+    max-width: none;
+  }
+
+  .figure {
+    width: 100%;
+    max-width: 256px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 810px) and (max-width: 1279.98px) {
+  .section {
+    padding: 0 var(--section-padding-x-md) 80px;
+  }
+
+  .tabPanel {
+    flex-direction: column;
+  }
+
+  .figure {
+    max-width: 315px;
+    width: 100%;
+  }
+}
